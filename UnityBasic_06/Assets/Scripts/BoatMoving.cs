@@ -1,0 +1,16 @@
+﻿using UnityEngine;
+
+public class PlayerMove : MonoBehaviour
+{
+    public float moveSpeed = 5f;
+
+    void Update()
+    {
+        float x = Input.GetAxisRaw("Horizontal"); // A,D
+        float z = Input.GetAxisRaw("Vertical");   // W,S
+
+        Vector3 move = new Vector3(x, 0f, z).normalized;
+
+        transform.position += move * moveSpeed * Time.deltaTime;
+    }
+}
