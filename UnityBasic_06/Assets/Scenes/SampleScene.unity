@@ -568,7 +568,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9097489951223465137, guid: 3f5fe51abc91eb442af6e100fcc8f4f7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.46
+      value: -0.289
       objectReference: {fileID: 0}
     - target: {fileID: 9097489951223465137, guid: 3f5fe51abc91eb442af6e100fcc8f4f7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -714,8 +714,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 75, y: 0, z: 25}
-  m_Center: {x: -9.239998, y: -0.5, z: 37.48763}
+  m_Size: {x: 75, y: 1.7435904, z: 25}
+  m_Center: {x: -9.239998, y: -1.5292034, z: 37.48763}
 --- !u!65 &8345233023241731300
 BoxCollider:
   m_ObjectHideFlags: 0
