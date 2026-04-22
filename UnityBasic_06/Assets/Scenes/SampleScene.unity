@@ -408,12 +408,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 694287513}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.86578, y: 10.41, z: 37.21329}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -16.71514, y: 1.1817503, z: -2.9203796}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1107425598}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &694287515
 MonoBehaviour:
@@ -427,7 +427,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9c7e9c87ea77e047835dbf1c777cb57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawner
-  Prefab_Player: {fileID: 6636236954792847766, guid: 60f1e385daa8f1942bff620597f5ba9b, type: 3}
+  Prefab_Player: {fileID: 0}
+  Root_Player: {fileID: 1107425598}
+--- !u!1 &1107425597
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1107425598}
+  m_Layer: 0
+  m_Name: Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1107425598
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107425597}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.70207417, z: -0, w: 0.71210384}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 694287514}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -89.187, z: 0}
 --- !u!1 &1277132443
 GameObject:
   m_ObjectHideFlags: 0
@@ -721,4 +754,4 @@ SceneRoots:
   - {fileID: 2037480273}
   - {fileID: 8345233023241731295}
   - {fileID: 8054049849860133236}
-  - {fileID: 694287514}
+  - {fileID: 1107425598}

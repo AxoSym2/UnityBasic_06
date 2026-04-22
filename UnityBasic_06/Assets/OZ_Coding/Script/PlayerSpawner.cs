@@ -16,7 +16,7 @@ public class PlayerSpawner : MonoBehaviour
     public void SpawnPrefab()
     {
         var gObj = Instantiate(Prefab_Player);
-        gObj.name = "고스트";
+        gObj.name = "IAM Ghost";
         gObj.transform.parent = Root_Player;
     }
 }
