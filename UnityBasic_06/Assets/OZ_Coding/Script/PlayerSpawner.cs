@@ -3,16 +3,20 @@
 public class PlayerSpawner : MonoBehaviour
 {
     public GameObject Prefab_Player;
+    public Transform Root_Player;
 
     private void Update()
     {
-        SpawnPrefab();
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            SpawnPrefab();
+        }
+        
     }
     public void SpawnPrefab()
     {
-        if(Input.GetKeyDown(KeyCode.Space))
-        {
-            Instantiate(Prefab_Player);
-        }
+        var gObj = Instantiate(Prefab_Player);
+        gObj.name = "고스트";
+        gObj.transform.parent = Root_Player;
     }
 }
