@@ -7,8 +7,8 @@ public class PlayerAction : MonoBehaviour
     public Rigidbody PlayerRigidBody;
 
     float moveSpeed = 6.5f;
-    float ratateSpeed = 135f;
-    float zumpSpeed = 3.5f;
+    float ratateSpeed = 150f;
+    float zumpSpeed = 4f;
     Vector3 moveDirection;
 
 
@@ -49,6 +49,18 @@ public class PlayerAction : MonoBehaviour
             if (rigidbody != null)
             {
                 rigidbody.AddForce(Vector3.up * zumpSpeed, ForceMode.VelocityChange);
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.Z))
+        {
+            RaycastHit hit;
+
+            if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, 15f))
+            {
+                if (hit.collider.CompareTag("enemy"))
+                {
+                    Destroy(hit.collider.gameObject);
+                }
             }
         }
 
