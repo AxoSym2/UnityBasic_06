@@ -3,53 +3,52 @@ using UnityEngine;
 
 public class PlayerAction : MonoBehaviour
 {
-    bool isStartMove = false;
-    int moveSpeed = 3;
+    public GameObject PlayerObject;
+    public Rigidbody PlayerRigidBody;
+
+    float moveSpeed = 6.5f;
+    float ratateSpeed = 135f;
+    float zumpSpeed = 3.5f;
     Vector3 moveDirection;
 
 
     private void Update()
     {
-        if (isStartMove == false)
-        {
-            moveDirection = Vector3.zero;
-        }
+        moveDirection = Vector3.zero;
 
-        if (Input.GetKeyDown(KeyCode.W))
+        if (Input.GetKey(KeyCode.W))
         {
-            isStartMove = true;
-            moveDirection = Vector3.forward;
+            moveDirection += Vector3.forward;
         }
-        else if (Input.GetKeyDown(KeyCode.A))
+        if (Input.GetKey(KeyCode.A))
         {
-            isStartMove = true;
-            moveDirection = Vector3.left;
+            moveDirection += Vector3.left;
         }
-        else if (Input.GetKeyDown(KeyCode.S))
+        if (Input.GetKey(KeyCode.S))
         {
-            isStartMove = true;
-            moveDirection = Vector3.back;
+            moveDirection += Vector3.back;
         }
-        else if (Input.GetKeyDown(KeyCode.D))
+        if (Input.GetKey(KeyCode.D))
         {
-            isStartMove = true;
-            moveDirection = Vector3.right;
+            moveDirection += Vector3.right;
         }
-        else if (Input.GetKeyDown(KeyCode.Q))
+        if (Input.GetKey(KeyCode.Q))
         {
-            this.gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, -45f, 0));
+            this.gameObject.transform.Rotate(Vector3.up * -ratateSpeed * Time.deltaTime);
         }
-        else if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKey(KeyCode.E))
         {
-            this.gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 45f, 0));
+            this.gameObject.transform.Rotate(Vector3.up * ratateSpeed * Time.deltaTime);
         }
 
         if (Input.GetKeyDown(KeyCode.Space))
-        {
+        { 
+            PlayerRigidBody.linearVelocity = Vector3.zero;
+
             var rigidbody = this.gameObject.GetComponent<Rigidbody>();
             if (rigidbody != null)
             {
-                rigidbody.AddForce(Vector3.up * 5, ForceMode.VelocityChange);
+                rigidbody.AddForce(Vector3.up * zumpSpeed, ForceMode.VelocityChange);
             }
         }
 
