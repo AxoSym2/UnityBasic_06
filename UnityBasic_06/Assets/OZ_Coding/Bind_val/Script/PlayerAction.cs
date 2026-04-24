@@ -9,8 +9,29 @@ public class PlayerAction : MonoBehaviour
     float moveSpeed = 6.5f;
     float ratateSpeed = 150f;
     float zumpSpeed = 4f;
+    private float rayCastDistance = 20f;
+
     Vector3 moveDirection;
 
+    void StartRayCast()
+    {
+        RaycastHit hit;
+
+        bool isRayCasted = Physics.Raycast(this.transform.position, transform.forward, out hit, rayCastDistance);
+        if (isRayCasted)
+        {
+            if (hit.collider != null) 
+            {
+                Destroy(hit.collider.gameObject);
+                Debug.Log($"감지된 물체: {hit.collider.gameObject.name}");
+            }
+        }
+    }
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawRay(transform.position, transform.forward * rayCastDistance);
+    }
 
     private void Update()
     {
@@ -53,15 +74,7 @@ public class PlayerAction : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Z))
         {
-            RaycastHit hit;
-
-            if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, 15f))
-            {
-                if (hit.collider.CompareTag("enemy"))
-                {
-                    Destroy(hit.collider.gameObject);
-                }
-            }
+            StartRayCast();
         }
 
         this.gameObject.transform.Translate((moveDirection * Time.deltaTime) * moveSpeed);
