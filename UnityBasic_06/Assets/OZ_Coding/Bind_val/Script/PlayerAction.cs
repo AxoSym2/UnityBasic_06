@@ -9,7 +9,7 @@ public class PlayerAction : MonoBehaviour
     float moveSpeed = 6.5f;
     float ratateSpeed = 150f;
     float zumpSpeed = 4f;
-    private float rayCastDistance = 20f;
+    private float rayCastDistance = 30f;
 
     Vector3 moveDirection;
 
@@ -22,8 +22,12 @@ public class PlayerAction : MonoBehaviour
         {
             if (hit.collider != null) 
             {
-                Destroy(hit.collider.gameObject);
+                if (hit.collider.gameObject.CompareTag("enemy") == false) 
+                {
+                    return;
+                }
                 Debug.Log($"감지된 물체: {hit.collider.gameObject.name}");
+                Destroy(hit.collider.gameObject);
             }
         }
     }
