@@ -239,6 +239,7 @@ GameObject:
   - component: {fileID: 5886941078751920795}
   - component: {fileID: 4638890805437358304}
   - component: {fileID: -2202775750668153343}
+  - component: {fileID: 372556015283917497}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: enemy
@@ -275,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 480699dc56c17254099abb32ac17551f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAction
-  player: {fileID: 4548731056351426780, guid: efd233a03629e7c41804348a211a1d74, type: 3}
+  player: {fileID: 0}
 --- !u!136 &-2202775750668153343
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -299,3 +300,30 @@ CapsuleCollider:
   m_Height: 2.6630425
   m_Direction: 1
   m_Center: {x: 0, y: 0.8315213, z: 0}
+--- !u!54 &372556015283917497
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8063030386482796518}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 80
+  m_CollisionDetection: 0
