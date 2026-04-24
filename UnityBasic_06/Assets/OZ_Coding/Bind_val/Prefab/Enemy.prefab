@@ -276,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 480699dc56c17254099abb32ac17551f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAction
-  player: {fileID: 0}
+  player: {fileID: 4548731056351426780, guid: efd233a03629e7c41804348a211a1d74, type: 3}
 --- !u!136 &-2202775750668153343
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -297,9 +297,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2.6630425
+  m_Height: 1.601592
   m_Direction: 1
-  m_Center: {x: 0, y: 0.8315213, z: 0}
+  m_Center: {x: 0, y: 0.99493736, z: 0}
 --- !u!54 &372556015283917497
 Rigidbody:
   m_ObjectHideFlags: 0
