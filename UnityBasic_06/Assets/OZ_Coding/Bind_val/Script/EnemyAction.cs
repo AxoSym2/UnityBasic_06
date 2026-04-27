@@ -4,8 +4,12 @@ public class EnemyAction : MonoBehaviour
 {
     public Transform player;
 
-    private void Update()
+    void Update()
     {
-        transform.LookAt(player);
+        if (player != null) 
+        {
+            transform.LookAt(player);
+        }
+
     }
 }
